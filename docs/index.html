@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlotBook — Telegram booking bot</title>
+<style>
+:root{--paper:#f6f1e7;--ink:#20242a;--red:#b3402e;--line:#d8cdb8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,serif}
+main{max-width:1040px;margin:auto;padding:56px 24px 72px}
+.kicker{font:700 12px/1.2 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(52px,9vw,104px);line-height:.92;margin:14px 0 18px;font-weight:500}
+.lede{font-size:clamp(20px,3vw,28px);max-width:720px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;margin-top:52px;border-top:2px solid var(--ink);padding-top:28px}
+h2{font:700 13px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+ol{padding-left:22px}li{margin:12px 0}
+.chat{background:#fffdf8;border:1px solid var(--line);padding:22px;box-shadow:8px 8px 0 #e7dcc4}
+.msg{max-width:88%;padding:10px 13px;margin:10px 0;border-radius:14px;background:#eee5d2;font-family:Arial,sans-serif;font-size:15px}
+.me{margin-left:auto;background:#20242a;color:white}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-family:Arial,sans-serif}
+.facts b{display:block;font-size:28px}a{color:var(--red)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="kicker">Python · aiogram 3 · SQLite · Docker</p>
+<h1>SlotBook</h1>
+<p class="lede">A Telegram booking bot for barbers, clinics and studios — clients book a real free slot, admins get notified, nobody gets double-booked.</p>
+<div class="grid"><section><h2>How a booking works</h2><ol>
+<li>The client picks a service, a staff member and a free time slot.</li>
+<li>SlotBook confirms the booking and notifies the admin, with a cancel button.</li>
+<li>The client receives a reminder two hours before the visit.</li>
+<li>Double-booking is blocked twice: overlap checks inside a lock, plus a partial unique index in SQLite.</li>
+</ol><p>Demo barbershop data is seeded on first start and easy to replace with a real business.</p>
+<p><a href="https://github.com/Shumskyi77/slotbook">Source code on GitHub</a></p></section>
+<aside class="chat" aria-label="Example booking chat">
+<div class="msg">Choose a service: Haircut · Beard trim · Full service</div>
+<div class="msg me">Haircut, Friday</div>
+<div class="msg">Free slots on Friday: 10:30 · 12:00 · 15:30</div>
+<div class="msg me">12:00</div>
+<div class="msg">Booked: Haircut, Friday 12:00. We will remind you two hours before.</div>
+</aside></div>
+<div class="facts"><span><b>10</b>tests passing</span><span><b>2 layers</b>against double-booking</span><span><b>2 h</b>reminder before the visit</span></div>
+</main></body></html>
